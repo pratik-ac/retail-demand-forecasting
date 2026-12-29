@@ -1,4 +1,8 @@
 import pandas as pd
+import matplotlib
+
+matplotlib.use("TkAgg")
+import matplotlib.pyplot as plt
 
 df = pd.read_csv("data/raw/train.csv")
 df["date"] = pd.to_datetime(df["date"])
@@ -37,3 +41,27 @@ print(f"\n{weekly_yearly.round(2)}")
 monthly_trend = df.set_index("date")["sales"].resample("ME").sum()
 
 print(f"\n{monthly_trend.head(15)}")
+
+
+# Visualize it with Matplotlib
+plt.figure(figsize=(14, 5))
+
+plt.plot(monthly_trend.index, monthly_trend.values)
+
+plt.title("Monthly Retail Sales Trend")
+plt.xlabel("Date")
+plt.ylabel("Total Sales")
+plt.grid(True)
+
+plt.tight_layout()
+
+"""
+Save the plot
+"""
+plt.savefig("reports/figures/monthly_sales_trend.png", dpi=500, bbox_inches="tight")
+
+"""
+Display the plot
+"""
+plt.show()
+plt.close()
